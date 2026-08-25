@@ -1,4 +1,4 @@
-﻿namespace Assessment
+﻿namespace TodoAssessment
 {
     internal class Program
     {

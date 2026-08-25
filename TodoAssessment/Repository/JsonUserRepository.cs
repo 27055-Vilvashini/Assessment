@@ -2,13 +2,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
-using System.Threading.Tasks;
 using System.Text.Json;
-using Assessment.Models;
+using System.Threading.Tasks;
+using TodoAssessment.Model;
 
 
-namespace Assessment.Repository
+namespace TodoAssessment.Repository
 {
     internal class JsonUserRepository : IUserRepository
     {
@@ -45,10 +46,16 @@ namespace Assessment.Repository
             this._users.Add(user);
             this.Save(this._users);
         }
-        
+
         public User? GetUserById(Guid id)
         {
             return this._users.FirstOrDefault(x => x.UserId == id);
+        }
+
+        public Guid? GetIdByemployeeId(Guid employeeId)
+        {
+            User? user =  this._users.FirstOrDefault(x => x.EmployeeId.Equals(employeeId));
+            return user.UserId;
         }
 
     }

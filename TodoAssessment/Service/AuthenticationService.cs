@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Assessment.Models;
+using TodoAssessment.Model;
 
-namespace Assessment.Service
+namespace TodoAssessment.Service
 {
     internal class AuthenticationService
     {
@@ -14,6 +14,7 @@ namespace Assessment.Service
         {
             this._userService = userService;
         }
+        public 
         public void Register(User user)
         {
             this._userService.AddUser(user);
@@ -22,15 +23,26 @@ namespace Assessment.Service
         public bool Login(Guid id, string password)
         {
             User? user = this._userService.GetUserById(id);
-            if(user == null)
+            if (user == null)
             {
                 return false;
             }
-            if(user.Password != password)
+            if (user.Password != password)
             {
                 return false;
             }
+            Helper.UserSession.LoginSession(user);
             return true;
+        }
+
+        public void Logout()
+        {
+            Helper.UserSession.LogoutSession();
+        }
+
+        public Guid? GetIdByemployeeId(Guid employeeId)
+        {
+            return this._userService.GetIdByemployeeId(employeeId);
         }
     }
 }

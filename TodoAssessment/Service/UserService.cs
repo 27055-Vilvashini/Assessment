@@ -3,11 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Assessment.Repository;
-using Assessment.Models;
-using Assessment.Repository;
+using TodoAssessment.Model;
+using TodoAssessment.Repository;
 
-namespace Assessment.Service
+namespace TodoAssessment.Service
 {
     internal class UserService
     {
@@ -25,6 +24,10 @@ namespace Assessment.Service
         public User? GetUserById(Guid id)
         {
             return this._userRepository.GetUserById(id);
+        }
+        public Guid? GetIdByemployeeId(string employeeId)
+        {
+            return this._userRepository.GetIdByemployeeId(employeeId);
         }
 
     }
