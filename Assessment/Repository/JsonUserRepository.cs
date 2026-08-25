@@ -50,5 +50,6 @@ namespace Assessment.Repository
         {
             return this._users.FirstOrDefault(x => x.UserId == id);
         }
+
     }
 }
