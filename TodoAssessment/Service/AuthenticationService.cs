@@ -40,7 +40,7 @@ namespace TodoAssessment.Service
             Helper.UserSession.LogoutSession();
         }
 
-        public Guid? GetIdByemployeeId(Guid employeeId)
+        public Guid? GetIdByemployeeId(string employeeId)
         {
             return this._userService.GetIdByemployeeId(employeeId);
         }

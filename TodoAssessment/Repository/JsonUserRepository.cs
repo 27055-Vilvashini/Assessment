@@ -52,7 +52,7 @@ namespace TodoAssessment.Repository
             return this._users.FirstOrDefault(x => x.UserId == id);
         }
 
-        public Guid? GetIdByemployeeId(Guid employeeId)
+        public Guid? GetIdByemployeeId(string employeeId)
         {
             User? user =  this._users.FirstOrDefault(x => x.EmployeeId.Equals(employeeId));
             return user.UserId;

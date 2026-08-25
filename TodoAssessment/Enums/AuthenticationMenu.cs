@@ -10,6 +10,5 @@ namespace TodoAssessment.Enums
     {
         Register=1,
         Login,
-        Logout,
     }
 }
