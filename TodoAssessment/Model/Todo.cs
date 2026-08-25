@@ -13,13 +13,15 @@ namespace TodoAssessment.Model
     }
     internal class Todo
     {
-        public Todo(Guid id, Guid userId, string heading, string description, DateTime date, Status status)
+
+        public Todo(Guid id, Guid userId, string heading, string description, DateTime date, Status currentStatus)
         {
             this.Id = id; ;
             this.UserId = userId ;
             this.Heading = heading;
             this.Description = description;
             this.Date = date;
+            this.CurrentStatus = currentStatus;
         }
         public Guid Id { get; }
 

@@ -48,22 +48,22 @@ namespace TodoAssessment.Service
 
         public IEnumerable<Todo> GetAllItemsByUser(Guid id)
         {
-            return this._repository.GetAllTodoByUser(id);
+            return this._repository.GetAllItemByUser(id);
         }
 
         public IEnumerable<Todo> GetYearWiseItems(Guid id, int year)
         {
-            return this._repository.GetAllTodoByUser(id).Where(x => x.Date.Year == year);
+            return this._repository.GetAllItemByUser(id).Where(x => x.Date.Year == year);
         }
 
         public IEnumerable<Todo> GetMonthWiseItems(Guid id, int month)
         {
-            return this._repository.GetAllTodoByUser(id).Where(x => x.Date.Month == month);
+            return this._repository.GetAllItemByUser(id).Where(x => x.Date.Month == month);
         }
 
         public IEnumerable<Todo> GetDayWiseItems(Guid id, int date)
         {
-            return this._repository.GetAllTodoByUser(id).Where(x => x.Date.Day == date);
+            return this._repository.GetAllItemByUser(id).Where(x => x.Date.Day == date);
         }
 
     }

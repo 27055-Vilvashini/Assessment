@@ -8,9 +8,9 @@ namespace TodoAssessment.Model
 {
     internal class User
     {
-        public User(Guid id,string employeeId, string name, string password)
+        public User(Guid userId,string employeeId, string name, string password)
         {
-            this.UserId = id;
+            this.UserId = userId;
             this.EmployeeId = employeeId;
             this.Name = name;
             this.Password = password;

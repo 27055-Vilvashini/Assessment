@@ -8,7 +8,7 @@ using TodoAssessment.Model;
 
 namespace TodoAssessment.Repository
 {
-    internal class JsonTodoRepository
+    internal class JsonTodoRepository : ITodoRepository
     {
         private readonly string _filePath;
         private readonly List<Todo> _todoList;
@@ -50,7 +50,7 @@ namespace TodoAssessment.Repository
         }
         public IEnumerable<Todo> GetAllItemByUser(Guid userId)
         {
-            return this._todoList.Where(x => x.UserId == userId);
+            return this._todoList.Where(x => x.UserId == userId).ToList();
         }
 
         public Todo? GetItemById(Guid id)

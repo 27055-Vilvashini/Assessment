@@ -11,9 +11,11 @@ namespace TodoAssessment.View
     internal class AuthenticationView
     {
         private readonly AuthenticationService _authenticationService;
-        public AuthenticationView(AuthenticationService service)
+        private readonly DashboardView _dashboardView;
+        public AuthenticationView(AuthenticationService service, DashboardView dashboardView)
         {
             this._authenticationService = service;
+            this._dashboardView = dashboardView;
         }
         public void Show()
         {
@@ -75,6 +77,7 @@ Welcome to Todo List Manager
                 Console.WriteLine("Invalid password.");
             }
             Helper.ConsoleHelper.ClearScreen();
+            this._dashboardView.Show(id.Value);
         }
     }
 }

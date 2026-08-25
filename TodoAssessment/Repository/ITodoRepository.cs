@@ -10,10 +10,9 @@ namespace TodoAssessment.Repository
     internal interface ITodoRepository
     {
         void AddItem(Todo todo);
-        void UpdateItem(Todo todo);
         void DeleteItem(Todo todo);
         Todo? GetItemById(Guid id);
-        IEnumerable<Todo> GetAllTodoByUser(Guid userId);
+        IEnumerable<Todo> GetAllItemByUser(Guid userId);
 
     }
 }
