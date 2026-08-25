@@ -26,7 +26,6 @@ namespace Assessment.Service
         {
             return this._userRepository.GetUserById(id);
         }
-        
-        public 
+
     }
 }
