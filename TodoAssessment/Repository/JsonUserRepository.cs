@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -49,6 +50,12 @@ namespace TodoAssessment.Repository
         public User? GetUserById(Guid id)
         {
             return this._users.FirstOrDefault(x => x.UserId == id);
+        }
+
+        public Guid? GetIdByemployeeId(Guid employeeId)
+        {
+            User? user =  this._users.FirstOrDefault(x => x.EmployeeId.Equals(employeeId));
+            return user.UserId;
         }
 
     }

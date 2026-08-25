@@ -14,6 +14,7 @@ namespace TodoAssessment.Service
         {
             this._userService = userService;
         }
+        public 
         public void Register(User user)
         {
             this._userService.AddUser(user);
@@ -37,6 +38,11 @@ namespace TodoAssessment.Service
         public void Logout()
         {
             Helper.UserSession.LogoutSession();
+        }
+
+        public Guid? GetIdByemployeeId(Guid employeeId)
+        {
+            return this._userService.GetIdByemployeeId(employeeId);
         }
     }
 }

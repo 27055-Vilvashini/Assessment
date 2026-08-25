@@ -25,6 +25,10 @@ namespace TodoAssessment.Service
         {
             return this._userRepository.GetUserById(id);
         }
+        public Guid? GetIdByemployeeId(string employeeId)
+        {
+            return this._userRepository.GetIdByemployeeId(employeeId);
+        }
 
     }
 }

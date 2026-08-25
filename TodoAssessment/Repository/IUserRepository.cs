@@ -12,5 +12,6 @@ namespace TodoAssessment.Repository
     {
         User? GetUserById(Guid id);
         void AddUser(User user);
+        Guid? GetIdByemployeeId(string employeeId);
     }
 }
