@@ -3,11 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Assessment.Repository;
-using Assessment.Models;
-using Assessment.Repository;
+using TodoAssessment.Model;
+using TodoAssessment.Repository;
 
-namespace Assessment.Service
+namespace TodoAssessment.Service
 {
     internal class UserService
     {
