@@ -30,7 +30,13 @@ namespace TodoAssessment.Service
             {
                 return false;
             }
+            Helper.UserSession.LoginSession(user);
             return true;
+        }
+
+        public void Logout()
+        {
+            Helper.UserSession.LogoutSession();
         }
     }
 }
