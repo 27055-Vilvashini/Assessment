@@ -14,14 +14,23 @@ namespace Assessment.Service
         {
             this._userService = userService;
         }
-        public bool Register(User user)
+        public void Register(User user)
         {
-            
+            this._userService.AddUser(user);
         }
 
-        public bool Login()
+        public bool Login(Guid id, string password)
         {
-
+            User? user = this._userService.GetUserById(id);
+            if(user == null)
+            {
+                return false;
+            }
+            if(user.Password != password)
+            {
+                return false;
+            }
+            return true;
         }
     }
 }
